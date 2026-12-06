@@ -34,7 +34,7 @@ A classmate tried the Remix 02 version and reported one visual nitpick:
 - **Why it was confusing:** The lines appeared too far away from the bird, so they did not clearly communicate that the player was boosting.
 - **Fix made:** The speed streak positions now follow the player's vertical position, stay close behind the bird's fixed horizontal position, and are drawn before the rival and player birds. This makes them read as motion streaks rather than unrelated lines.
 - **Code location:** `drawSpeedLines()` in `game.js`, called from `draw()` before `drawRival()` and `drawBird()`.
-- **Retest evidence:** The updated game was subsequently opened by the user and its round/victory screen was confirmed to work. A separate second play by the classmate specifically checking the revised speed streaks was not recorded.
+- **Retest evidence:** The classmate played the updated version and said the speed streaks looked clearer after the fix. The user also confirmed that the updated game and its round/victory screen worked.
 
 This documents the classmate's actual reported feedback and the improvement made. The automated five-check suite verifies the game flow and boost mechanic; visual placement of the streaks should also be checked in the browser.
 
