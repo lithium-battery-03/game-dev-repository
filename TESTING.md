@@ -35,3 +35,23 @@ The automated tests do not replace the separate classmate requirement. A classma
 - Retest result: **Not yet completed**
 
 Do not mark this section complete until a real classmate has tried the game.
+
+
+## Latest automated run
+
+<details>
+<summary>GitHub Actions result</summary>
+
+- Workflow: **Flappy Chase gameplay checks**
+- Result: **Passed**
+- Tests: **5**
+- Passed: **5**
+- Failed: **0**
+- Run: https://github.com/lithium-battery-03/game-dev-repository/actions/runs/47591813074
+- Tested commit: `6b750756160b5c058db55566d6f638e6a8c95ebf`
+
+</details>
+
+## One bug fix explained
+
+A previous victory-screen check showed the boost HUD still displaying **BOOSTING!** after the round had ended. The `finish(reason)` function in `game.js` now clears the active boost and cooldown values, refreshes the meters, and then displays **ESCAPED** for a win or **ROUND OVER** for a loss. The ending test checks those labels for the win, chase-loss, and obstacle-loss states.
