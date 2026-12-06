@@ -155,6 +155,9 @@ test("1. Start: Start flying hides the start overlay and begins a round", () => 
 
 test("2. Controls: Space and the on-screen flap button make the bird rise", () => {
   const game = createGame();
+  game.key("KeyX");
+  assert.equal(game.element("overlay").classList.contains("hidden"), false, "an unrelated key should not start the game");
+
   game.click("start-button");
   game.step(3);
 
@@ -223,6 +226,7 @@ test("4. Ending: the player can win at 30 pipes and can lose to the chaser or an
   assert.equal(winningGame.element("score").textContent, "30 / 30");
   assert.equal(winningGame.element("overlay-title").textContent, "Flight complete!");
   assert.equal(winningGame.element("overlay-card").classList.contains("victory"), true);
+  assert.equal(winningGame.element("boost-status").textContent, "ESCAPED", "the boost HUD should leave BOOSTING state after a win");
 
   const chaserLoss = createGame();
   chaserLoss.click("start-button");
@@ -233,11 +237,13 @@ test("4. Ending: the player can win at 30 pipes and can lose to the chaser or an
     if (!chaserLoss.element("overlay").classList.contains("hidden")) break;
   }
   assert.equal(chaserLoss.element("overlay-title").textContent, "Too close!");
+  assert.equal(chaserLoss.element("boost-status").textContent, "ROUND OVER", "the boost HUD should leave BOOSTING state after a chase loss");
 
   const obstacleLoss = createGame();
   obstacleLoss.click("start-button");
   obstacleLoss.step(90);
   assert.equal(obstacleLoss.element("overlay-title").textContent, "Nice try!");
+  assert.equal(obstacleLoss.element("boost-status").textContent, "ROUND OVER");
 });
 
 test("5. Restart: replay and Enter both reset the round state", () => {
