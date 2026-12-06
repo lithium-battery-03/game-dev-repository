@@ -35,3 +35,16 @@ All visuals use original Canvas shapes; there are no copied characters or game a
 ## Classmate playtest
 
 Let a classmate try one round without coaching them through the controls. Watch whether they discover Space and W, understand the rival meter, and know how to restart. Ask what felt confusing or unfair, then fix the biggest issue they identify and retest it. Record their actual feedback after the playtest; do not guess or fill it in ahead of time.
+
+
+## Automated gameplay checks
+
+Requires Node.js 20 or newer. From the repository root, run:
+
+```bash
+node --test tests/game.test.js
+```
+
+This runs five repeatable checks for start, controls, the W chase mechanic and cooldown, win/loss endings, and restart. GitHub Actions runs the same test command on pushes to `main` and pull requests. See [TESTING.md](TESTING.md) for the actions and expected results.
+
+The automated checks do not replace the classmate playtest. Record real classmate feedback in `TESTING.md` after someone has tried the game.
