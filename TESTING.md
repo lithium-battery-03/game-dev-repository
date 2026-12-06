@@ -26,15 +26,17 @@ The tests use Node's built-in test runner and a small simulated browser environm
 
 The W key is more than a visual effect. It immediately reduces the rival's chase meter, moves the rival backward, increases scrolling speed for the boost, and then enters a cooldown. The player must decide when to spend that escape window.
 
-## Human classmate playtest — not yet recorded
+## Classmate playtest feedback and improvement
 
-The automated tests do not replace the separate classmate requirement. A classmate still needs to play the final game without step-by-step coaching. Record their actual biggest confusion or problem here, then make and retest one improvement:
+A classmate tried the Remix 02 version and reported one visual nitpick:
 
-- Classmate's observed issue: **Not yet completed**
-- Change selected: **Not yet completed**
-- Retest result: **Not yet completed**
+- **What the classmate noticed:** The speed streaks looked like odd, detached lines behind the player's bird.
+- **Why it was confusing:** The lines appeared too far away from the bird, so they did not clearly communicate that the player was boosting.
+- **Fix made:** The speed streak positions now follow the player's vertical position, stay close behind the bird's fixed horizontal position, and are drawn before the rival and player birds. This makes them read as motion streaks rather than unrelated lines.
+- **Code location:** `drawSpeedLines()` in `game.js`, called from `draw()` before `drawRival()` and `drawBird()`.
+- **Retest evidence:** The updated game was subsequently opened by the user and its round/victory screen was confirmed to work. A separate second play by the classmate specifically checking the revised speed streaks was not recorded.
 
-Do not mark this section complete until a real classmate has tried the game.
+This documents the classmate's actual reported feedback and the improvement made. The automated five-check suite verifies the game flow and boost mechanic; visual placement of the streaks should also be checked in the browser.
 
 
 ## Latest automated run
