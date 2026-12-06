@@ -51,3 +51,8 @@ The automated checks do not replace the classmate playtest. Record real classmat
 
 
 Latest automated result: **5 tests passed, 0 failed**. [View the GitHub Actions run](https://github.com/lithium-battery-03/game-dev-repository/actions/runs/47591813074).
+
+
+## Classmate feedback and visual fix
+
+A classmate reported that the boost speed streaks looked like detached lines behind the bird. The fix repositioned the streaks close behind the player, made their vertical placement follow the bird, and draws them behind the bird sprites. Details are recorded in [TESTING.md](TESTING.md).
