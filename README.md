@@ -48,3 +48,6 @@ node --test tests/game.test.js
 This runs five repeatable checks for start, controls, the W chase mechanic and cooldown, win/loss endings, and restart. GitHub Actions runs the same test command on pushes to `main` and pull requests. See [TESTING.md](TESTING.md) for the actions and expected results.
 
 The automated checks do not replace the classmate playtest. Record real classmate feedback in `TESTING.md` after someone has tried the game.
+
+
+Latest automated result: **5 tests passed, 0 failed**. [View the GitHub Actions run](https://github.com/lithium-battery-03/game-dev-repository/actions/runs/47591813074).
