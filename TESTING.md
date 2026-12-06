@@ -1,0 +1,37 @@
+# Flappy Chase — Remix 02 verification
+
+This file documents the five repeatable gameplay checks used to verify the current Remix 03 game against the Remix 02 requirements.
+
+## Run the tests
+
+Install Node.js 20 or newer, open a terminal in the repository root, and run:
+
+```bash
+node --test tests/game.test.js
+```
+
+The tests use Node's built-in test runner and a small simulated browser environment. No extra packages are required. A GitHub Actions workflow also runs the same command on pushes to `main` and pull requests targeting `main`.
+
+## Five checks and expected results
+
+| Check | Action | Expected result |
+|---|---|---|
+| 1. Start | Click **Start flying** | Start overlay hides, the score displays `0 / 30`, and the boost is ready |
+| 2. Controls | Press **Space** and click **FLAP** | The player bird moves upward |
+| 3. New rule | Press **W**, then try W again before recharge | The rival moves backward; boost shows **BOOSTING!**, then cooldown; W cannot bypass cooldown and becomes available again |
+| 4. Ending | Complete a round, then test chase and obstacle losses | 30 pipes shows **Flight complete!**; chase loss shows **Too close!**; obstacle/ground loss shows **Nice try!** |
+| 5. Restart | Restart from an ending with the button or **Enter** | The overlay hides, score resets to `0 / 30`, boost returns to **READY**, and the victory styling is cleared |
+
+## What the special rule changes
+
+The W key is more than a visual effect. It immediately reduces the rival's chase meter, moves the rival backward, increases scrolling speed for the boost, and then enters a cooldown. The player must decide when to spend that escape window.
+
+## Human classmate playtest — not yet recorded
+
+The automated tests do not replace the separate classmate requirement. A classmate still needs to play the final game without step-by-step coaching. Record their actual biggest confusion or problem here, then make and retest one improvement:
+
+- Classmate's observed issue: **Not yet completed**
+- Change selected: **Not yet completed**
+- Retest result: **Not yet completed**
+
+Do not mark this section complete until a real classmate has tried the game.
